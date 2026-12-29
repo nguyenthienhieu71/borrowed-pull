@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Mượn Lực</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Game giải đố hấp dẫn: ném tàu qua mười bốn vũ trụ, mượn lực kéo của hành tinh, hố đen và lỗ sâu để đón phi hành gia.">
+<meta name="theme-color" content="#07050f">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mượn Lực">
+<meta property="og:description" content="Ném tàu qua mười bốn vũ trụ bằng lực hấp dẫn đi mượn.">
+<meta property="og:image" content="https://nguyenthienhieu71.github.io/muon-luc/og.jpg">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body class="on-map">
+<canvas id="field" tabindex="0" role="application"></canvas>
+
+<header>
+  <a class="mark" href="https://nguyenthienhieu71.github.io/">thiện hiếu</a>
+  <button id="to-map" type="button" data-t="map"></button>
+  <p id="name"></p>
+  <button id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+  <button id="lang" type="button"><span lang="vi">VI</span><span lang="en">EN</span></button>
+</header>
+
+<main>
+  <section id="map" aria-labelledby="title">
+    <div class="intro">
+      <h1 id="title" lang="vi">Mượn <span>Lực</span></h1>
+      <p data-t="lede"></p>
+      <p class="cta"><button class="btn" id="start" type="button"></button><button class="btn ghost" id="daily" type="button"></button></p>
+    </div>
+    <ol id="worlds" tabindex="-1"></ol>
+  </section>
+
+  <section id="hud">
+    <div class="tank"><span data-t="fuel"></span><i><b id="fuel"></b></i></div>
+    <p id="gems" role="img"></p>
+    <p id="throws"></p>
+    <p id="clocks" hidden><span data-t="ship"></span> <b id="own"></b> <span data-t="home"></span> <b id="there"></b></p>
+  </section>
+  <p id="say" role="status"></p>
+  <div id="tools">
+    <button id="hint" type="button" data-t="hint" hidden></button>
+    <button id="fast" type="button" data-t="fast" aria-pressed="false"></button>
+    <button id="retry" type="button" data-t="retry"></button>
+  </div>
+
+  <section id="done" aria-labelledby="done-h" hidden>
+    <img id="face" src="" alt="" width="420" height="420">
+    <div>
+      <h2 id="done-h"></h2>
+      <p id="quote"></p>
+      <dl id="facts"></dl>
+      <p class="cta"><button class="btn" id="next" type="button"></button><button class="btn ghost" id="again" type="button" data-t="again"></button></p>
+    </div>
+  </section>
+</main>
+<noscript><p style="padding:90px 24px">Game này cần JavaScript.</p></noscript>
+</body>
+</html>
