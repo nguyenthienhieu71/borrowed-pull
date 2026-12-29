@@ -49,9 +49,11 @@ const W = {
   'n.daily': ['Vũ trụ ngày {d}', 'Universe of {d}'], 'h.daily': ['Hôm nay ai mở trang này cũng gặp đúng vũ trụ này.', 'Everyone who opens this page today gets this same universe.'],
 } satisfies Record<string, Pair>;
 export type Key = keyof typeof W;
-let lang: Lang = 'vi';
-try { const l = localStorage.getItem('lang'); lang = l === 'en' || l === 'vi' ? l : /^vi/i.test(navigator.language) ? 'vi' : 'en'; } catch { /* storage can be blocked */ }
+let lang: Lang = 'en';
+try { const l = localStorage.getItem('lang'); if (l === 'vi') lang = l; } catch { /* storage can be blocked */ }
 export const current = () => lang;
+/** the big title, in its two colours */
+export const heading = () => (lang === 'vi' ? ['Mượn ', 'Lực'] : ['Borrowed ', 'Pull']);
 export function setLang(l: Lang) { lang = l; try { localStorage.setItem('lang', l); } catch { /* fine */ } }
 export const t = (k: Key, vars: Record<string, string | number> = {}) => W[k][lang === 'vi' ? 0 : 1].replace(/\{(\w+)\}/g, (_, n: string) => String(vars[n] ?? ''));
 export const num = (v: number, digits = 0) => v.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', { minimumFractionDigits: digits, maximumFractionDigits: digits });

@@ -5,7 +5,7 @@ import { air, antiMatter, blackHole, crystal, glow, planet, rock, ship, wormhole
 import { rng } from './seed.ts';
 import { CATCH, DT, H, W, WORM, count, fly, gravity, launch, step, where, type Flight, type Level } from './sim.ts';
 import * as sound from './sound.ts';
-import { current, num, setLang, t, type Key } from './words.ts';
+import { current, heading, num, setLang, t, type Key } from './words.ts';
 
 const levels = LEVELS as unknown as Level[];
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
@@ -172,7 +172,7 @@ function map() {
   }));
 }
 function words() {
-  document.documentElement.lang = current(); document.title = t('title');
+  document.documentElement.lang = current(); document.title = t('title'); { const [a, b] = heading(), h = $('#title'); h.firstChild!.textContent = a; h.lastElementChild!.textContent = b; }
   document.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t as Key); });
   $('#lang').setAttribute('aria-label', t('lang')); $('#sound').setAttribute('aria-label', t('sound')); $('#sound').setAttribute('aria-pressed', String(sound.audible()));
   canvas.setAttribute('aria-label', t('field')); $('#worlds').setAttribute('aria-label', t('worlds'));

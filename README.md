@@ -1,49 +1,49 @@
-# Mượn Lực
+# Borrowed Pull
 
-Game giải đố: mười bốn Hiếu đang trôi trong mười bốn vũ trụ. Ném tàu đi đón từng người, bằng lực hấp dẫn đi mượn của hành tinh, sao neutron và hố đen.
+A puzzle game: fourteen Hiếus are adrift in fourteen universes. Throw a ship to fetch each of them, on gravity borrowed from planets, neutron stars and black holes. (I am Hiếu.)
 
-**[Chơi ngay](https://nguyenthienhieu71.github.io/muon-luc/)** · Điện thoại và máy tính · Tiếng Việt và English
+**[Play now](https://nguyenthienhieu71.github.io/muon-luc/)** · Mobile and desktop · English and Vietnamese
 
-![Màn hình chính, mười bốn phi hành gia từ mười bốn vũ trụ](docs/1.jpg)
+![The main screen, with fourteen astronauts from fourteen universes](docs/1.jpg)
 
-## Cách chơi
+## How to play
 
-Kéo ngược hướng muốn bay rồi thả. Khi tàu đang bay, nhấn giữ để thời gian chậm lại, rồi kéo và thả để đốt phần nhiên liệu còn thừa. Nhặt đủ ba tinh thể nếu bạn thích thử thách.
+Pull back from where you want to go, then let go. While the ship is flying, press and hold to slow time down, then drag and release to burn whatever fuel is left. Collect all three crystals if you want a challenge.
 
-- **14 màn**, mỗi màn thêm một ý: lướt qua hành tinh đang chạy để lấy đà như Voyager, lỗ sâu, phản vật chất, hố đen làm đồng hồ trên tàu chạy chậm hơn ở nhà.
-- **Vũ trụ hôm nay**: mỗi ngày một màn mới, ai chơi cũng gặp cùng một màn.
+- **14 levels**, each adding one idea: swinging past a moving planet to gain speed as Voyager did, wormholes, antimatter, a black hole that makes the ship's clock run slower than the one at home.
+- **Today's universe**: a new level every day, the same one for everybody.
 
-| Vũ trụ con Rồng | Vũ trụ thức tỉnh |
+| The dragon universe | The awakened universe |
 |---|---|
 | ![](docs/2.jpg) | ![](docs/3.jpg) |
 
-## Bên trong
+## Inside
 
-Đường chấm dự đoán và chuyến bay thật chạy cùng một đoạn mã với bước thời gian cố định, nên kéo giống nhau thì bay giống nhau trên mọi máy.
+The dotted preview and the real flight run the same code on a fixed time step, so the same pull gives the same flight on every machine.
 
-Màn nào cũng giải được. Một chương trình đã bay thử rất nhiều cú ném để tìm lời giải, và test bay lại từng lời giải mỗi khi có thay đổi. Màn hằng ngày cũng được kiểm tra như vậy ngay trên máy bạn trước khi hiện ra.
+Every level can be solved. A program tried a great many throws to find the solutions, and the tests fly each one again after every change. The daily level is checked the same way on your own device before it appears.
 
-| Tệp | Việc |
+| File | What it does |
 |---|---|
-| `src/sim.ts` | Vật lý của chuyến bay |
-| `src/search.ts` | Tìm lời giải cho một màn |
-| `src/daily.ts`, `src/daily.worker.ts` | Dựng màn của ngày hôm nay |
-| `src/paint.ts`, `src/sound.ts` | Vẽ và phát tiếng, không dùng tệp âm thanh nào |
-| `tools/design.ts` | Công cụ thiết kế màn: `node tools/design.ts [tên màn]` |
+| `src/sim.ts` | The physics of the flight |
+| `src/search.ts` | Finds a solution to a level |
+| `src/daily.ts`, `src/daily.worker.ts` | Builds the level of the day |
+| `src/paint.ts`, `src/sound.ts` | Drawing and sound, with no audio files |
+| `tools/design.ts` | Level design tool: `node tools/design.ts [level name]` |
 
-## Chỗ nào chưa thật
+## What is not real
 
-Lực hấp dẫn theo nghịch đảo bình phương, nhưng kích thước và khối lượng đã chỉnh cho vừa màn hình. Lỗ sâu, và lực đẩy ở vũ trụ phản vật chất, là để chơi: ngoài đời phản vật chất vẫn rơi xuống như vật chất thường.
+Gravity follows the inverse square law, but sizes and masses are adjusted to fit the screen. The wormholes, and the push in the antimatter universe, are there for fun: real antimatter falls down just like ordinary matter.
 
-## Chạy trên máy
+## Run it locally
 
 ```bash
 npm install
-npm run dev      # mở http://localhost:5173
+npm run dev      # opens at http://localhost:5173
 npm test
-npm run build    # ra thư mục dist, chỉ gồm tệp tĩnh
+npm run build    # writes static files to dist
 ```
 
-Cần Node 22.18 trở lên. Mỗi lần đẩy lên `main`, GitHub Actions chạy test, build rồi đưa lên GitHub Pages.
+You need Node 22.18 or newer. Every push to `main` runs the tests on GitHub Actions, builds, and deploys to GitHub Pages.
 
-Hình phi hành gia lấy từ [portfolio của tôi](https://nguyenthienhieu71.github.io). Phông chữ Anybody và Be Vietnam Pro theo giấy phép SIL Open Font License. Mã nguồn theo giấy phép [MIT](LICENSE).
+The astronaut pictures come from [my portfolio](https://nguyenthienhieu71.github.io). Fonts: Anybody and Be Vietnam Pro, under the SIL Open Font License. Code: [MIT](LICENSE).

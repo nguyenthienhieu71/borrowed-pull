@@ -35,6 +35,7 @@ body:not(.on-map) #map{opacity:0;visibility:hidden;pointer-events:none}
 .on-map #map{transition:opacity .5s}
 .intro{padding-inline:max(20px,5vw)}
 h1{font-weight:900;font-size:clamp(56px,min(12.5vw,25vh),200px);line-height:1.02;font-stretch:112%;margin-left:-.03em}
+:lang(en) h1{font-size:clamp(50px,min(8.6vw,24vh),150px)}
 h1 span{display:inline-block;transform-origin:0 100%;font-stretch:150%;transform:rotate(5deg) translateY(.05em);color:var(--ember)}
 .intro p{max-width:31em;margin-top:20px;font-size:17px;text-shadow:0 0 12px var(--void)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px!important}
