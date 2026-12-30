@@ -2,7 +2,7 @@
 
 A puzzle game: fourteen Hiếus are adrift in fourteen universes. Throw a ship to fetch each of them, on gravity borrowed from planets, neutron stars and black holes. (I am Hiếu.)
 
-**[Play now](https://nguyenthienhieu71.github.io/muon-luc/)** · Mobile and desktop · English and Vietnamese
+**[Play now](https://nguyenthienhieu71.github.io/borrowed-pull/)** · Mobile and desktop · English and Vietnamese
 
 ![The main screen, with fourteen astronauts from fourteen universes](docs/1.jpg)
 
